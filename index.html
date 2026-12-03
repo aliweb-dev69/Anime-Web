@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniVerse — Ultimate Anime Streaming</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Floating Cards (Animation only) -->
+
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" onclick="showHome()">
+        <i class="fas fa-play-circle"></i> Ani<span>Verse</span>
+      </a>
+      <div class="nav-links">
+        <a href="#" class="nav-link active" data-section="home" onclick="showHome()">Home</a>
+        <a href="#" class="nav-link" data-section="browse" onclick="showBrowse()">Browse</a>
+        <a href="#" class="nav-link" data-section="genres" onclick="showGenres()">Genres</a>
+        <a href="#" class="nav-link" data-section="movies" onclick="showMovies()">Movies</a>
+        <a href="#" class="nav-link" data-section="watchlist" onclick="showWatchlist()">My List</a>
+      </div>
+      <div class="nav-right">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search anime..." onkeyup="handleSearch(event)" />
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button class="icon-btn" onclick="randomAnime()" title="Random Anime"><i class="fas fa-random"></i></button>
+        <div class="accent-bar" title="Theme color">
+          <span class="accent-dot on" data-a="red" onclick="setAccent('red',this)"></span>
+          <span class="accent-dot" data-a="purple" onclick="setAccent('purple',this)"></span>
+          <span class="accent-dot" data-a="blue" onclick="setAccent('blue',this)"></span>
+          <span class="accent-dot" data-a="orange" onclick="setAccent('orange',this)"></span>
+          <span class="accent-dot" data-a="neon" onclick="setAccent('neon',this)"></span>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+          <i class="fas fa-moon" id="themeIcon"></i>
+        </button>
+        <div class="user-menu">
+          <button class="user-btn" onclick="toggleUserMenu()">
+            <i class="fas fa-user-circle"></i>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-info">
+              <i class="fas fa-user"></i>
+              <span id="userName">Guest User</span>
+            </div>
+            <a href="#" onclick="showWatchlist()"><i class="fas fa-heart"></i> My Watchlist</a>
+            <a href="#" onclick="clearWatchlist()"><i class="fas fa-trash"></i> Clear List</a>
+            <a href="#" onclick="alert('Profile coming soon!')"><i class="fas fa-cog"></i> Settings</a>
+          </div>
+        </div>
+      </div>
+      <button class="mobile-toggle" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#" onclick="showHome(); toggleMobileMenu()">Home</a>
+      <a href="#" onclick="showBrowse(); toggleMobileMenu()">Browse</a>
+      <a href="#" onclick="showGenres(); toggleMobileMenu()">Genres</a>
+      <a href="#" onclick="showMovies(); toggleMobileMenu()">Movies</a>
+      <a href="#" onclick="showWatchlist(); toggleMobileMenu()">My List</a>
+      <a href="#" onclick="randomAnime(); toggleMobileMenu()">Random</a>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <!-- HOME SECTION -->
+    <section id="homeSection" class="section active">
+      <!-- Hero Banner -->
+      <div class="hero" id="heroBanner">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-badge">🔥 Trending Now</div>
+          <h1 id="heroTitle">Attack on Titan</h1>
+          <div class="hero-meta">
+            <span class="rating"><i class="fas fa-star"></i> 9.1</span>
+            <span>2023</span>
+            <span>24 Episodes</span>
+            <span class="genre-tag">Action</span>
+            <span class="genre-tag">Drama</span>
+          </div>
+          <p id="heroDesc">Humanity fights for survival against the terrifying Titans. Eren Yeager and his friends join the Survey Corps to reclaim their world.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="playAnime(1)">
+              <i class="fas fa-play"></i> Watch Now
+            </button>
+            <button class="btn btn-secondary" onclick="toggleWatchlist(1)">
+              <i class="fas fa-plus" id="heroWatchlistIcon"></i> My List
+            </button>
+            <button class="btn btn-ghost" onclick="showDetails(1)">
+              <i class="fas fa-info-circle"></i> More Info
+            </button>
+          </div>
+        </div>
+        <div class="hero-controls">
+          <button onclick="prevHero()"><i class="fas fa-chevron-left"></i></button>
+          <button onclick="nextHero()"><i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      
+      <div class="content-row" style="padding-bottom:0">
+        <div class="chips" id="genreChips">
+          <button class="chip active" onclick="setHomeFilter('all', this)">All</button>
+          <button class="chip" onclick="setHomeFilter('Action', this)">Action</button>
+          <button class="chip" onclick="setHomeFilter('Fantasy', this)">Fantasy</button>
+          <button class="chip" onclick="setHomeFilter('Romance', this)">Romance</button>
+          <button class="chip" onclick="setHomeFilter('Comedy', this)">Comedy</button>
+          <button class="chip" onclick="setHomeFilter('Drama', this)">Drama</button>
+        </div>
+      </div>
+
+      <!-- Continue Watching -->
+      <div class="content-row" id="continueRow" style="display:none;">
+        <div class="row-header">
+          <h2><i class="fas fa-history"></i> Continue Watching</h2>
+        </div>
+        <div class="row-content" id="continueList"></div>
+      </div>
+
+      <!-- Popular -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2><i class="fas fa-fire"></i> Popular This Week</h2>
+          <a href="#" onclick="showBrowse()">See All</a>
+        </div>
+        <div class="row-content" id="popularList"></div>
+      </div>
+
+      <!-- New Releases -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2><i class="fas fa-sparkles"></i> New Releases</h2>
+          <a href="#" onclick="showBrowse()">See All</a>
+        </div>
+        <div class="row-content" id="newList"></div>
+      </div>
+
+      <!-- Top Rated -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2><i class="fas fa-trophy"></i> Top Rated</h2>
+          <a href="#" onclick="showBrowse()">See All</a>
+        </div>
+        <div class="row-content" id="topRatedList"></div>
+      </div>
+
+      <!-- Action -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2><i class="fas fa-fist-raised"></i> Action</h2>
+          <a href="#" onclick="filterByGenre('Action')">See All</a>
+        </div>
+        <div class="row-content" id="actionList"></div>
+      </div>
+    </section>
+
+    <!-- BROWSE SECTION -->
+    
+      
+      <div class="content-row">
+        <div class="row-header">
+          <h2><i class="fas fa-medal"></i> Top 10</h2>
+        </div>
+        <div class="row-content top10-row" id="top10List"></div>
+      </div>
+
+      <!-- PORTFOLIO floating cards -->
+      <div class="content-row portfolio-section">
+        <div class="row-header">
+          <h2><i class="fas fa-th-large"></i> Portfolio</h2>
+          <a href="#" onclick="showBrowse();return false">See All</a>
+        </div>
+        <div class="portfolio-grid" id="portfolioGrid"></div>
+      </div>
+
+    <section id="browseSection" class="section">
+      <div class="page-header">
+        <h1>Browse Anime</h1>
+        <div class="filters">
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="newest">Newest</option>
+            <option value="title">A-Z</option>
+          </select>
+          <select id="yearSelect" onchange="applyFilters()">
+            <option value="all">All Years</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="older">Before 2020</option>
+          </select>
+          <select id="statusSelect" onchange="applyFilters()">
+            <option value="all">All Status</option>
+            <option value="Finished">Finished</option>
+            <option value="Ongoing">Ongoing</option>
+          </select>
+        </div>
+      </div>
+      <div class="browse-grid" id="browseGrid"></div>
+    </section>
+
+    <!-- GENRES SECTION -->
+    <section id="genresSection" class="section">
+      <div class="page-header">
+        <h1>Genres</h1>
+        <p>Discover anime by your favorite genre</p>
+      </div>
+      <div class="genres-grid" id="genresGrid"></div>
+      <div class="genre-results" id="genreResults" style="display:none;">
+        <div class="row-header">
+          <h2 id="genreTitle"></h2>
+          <button class="btn btn-ghost" onclick="backToGenres()"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+        <div class="browse-grid" id="genreAnimeGrid"></div>
+      </div>
+    </section>
+
+    <!-- WATCHLIST SECTION -->
+    
+    <section id="moviesSection" class="section">
+      <div class="page-header">
+        <h1><i class="fas fa-film"></i> Anime Movies</h1>
+        <p>Feature-length anime films</p>
+      </div>
+      <div class="browse-grid" id="moviesGrid"></div>
+    </section>
+
+    <section id="watchlistSection" class="section">
+      <div class="page-header">
+        <h1><i class="fas fa-heart"></i> My Watchlist</h1>
+        <p id="watchlistCount">0 anime in your list</p>
+      </div>
+      <div class="browse-grid" id="watchlistGrid"></div>
+      <div class="empty-state" id="watchlistEmpty">
+        <i class="fas fa-heart-broken"></i>
+        <h3>Your watchlist is empty</h3>
+        <p>Add anime you want to watch later</p>
+        <button class="btn btn-primary" onclick="showBrowse()">Browse Anime</button>
+      </div>
+    </section>
+
+    <!-- DETAILS SECTION -->
+    <section id="detailsSection" class="section">
+      <div class="details-hero" id="detailsHero">
+        <div class="details-bg"></div>
+        <button class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="details-content">
+          <img id="detailsPoster" src="" alt="Poster" class="details-poster" />
+          <div class="details-info">
+            <h1 id="detailsTitle"></h1>
+            <div class="details-meta" id="detailsMeta"></div>
+            <p id="detailsDesc"></p>
+            <div class="details-btns">
+              <button class="btn btn-primary" id="detailsPlayBtn"><i class="fas fa-play"></i> Watch Episode 1</button>
+              <button class="btn btn-ghost" id="detailsTrailerBtn" onclick="openTrailer()"><i class="fas fa-film"></i> Trailer</button>
+              <button class="btn btn-ghost" id="detailsShareBtn" onclick="shareAnime()"><i class="fas fa-share-alt"></i> Share</button>
+              <button class="btn btn-secondary" id="detailsWatchlistBtn"><i class="fas fa-plus"></i> Add to List</button>
+            </div>
+            <div class="details-extra">
+              <div><strong>Studios:</strong> <span id="detailsStudio"></span></div>
+              <div><strong>Status:</strong> <span id="detailsStatus"></span></div>
+              <div><strong>Episodes:</strong> <span id="detailsEpisodes"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="episodes-section">
+        <h2>Episodes</h2>
+        <div class="episodes-grid" id="episodesGrid"></div>
+      </div>
+      <div class="related-section">
+        <h2>You May Also Like</h2>
+        <div class="row-content" id="relatedList"></div>
+      </div>
+    </section>
+
+    <!-- WATCH SECTION (Player) -->
+    <section id="watchSection" class="section">
+      <div class="player-container">
+        <button class="back-btn player-back" onclick="goBackFromPlayer()"><i class="fas fa-arrow-left"></i> Back</button>
+        <div class="video-wrapper">
+          <video id="videoPlayer" controls poster="">
+            <source src="" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="player-overlay" id="playerOverlay">
+            <button class="play-big" onclick="playVideo()"><i class="fas fa-play"></i></button>
+          </div>
+        </div>
+        <div class="player-info">
+          <h2 id="playerTitle"></h2>
+          <p id="playerEpisode"></p>
+          <div class="episode-nav">
+            <button class="btn btn-ghost" id="prevEpBtn" onclick="prevEpisode()"><i class="fas fa-step-backward"></i> Previous</button>
+            <button class="btn btn-ghost" id="nextEpBtn" onclick="nextEpisode()">Next <i class="fas fa-step-forward"></i></button>
+          </div>
+        </div>
+        <div class="episodes-list-player">
+          <h3>All Episodes</h3>
+          <div class="ep-list" id="playerEpList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo"><i class="fas fa-play-circle"></i> Ani<span>Verse</span></a>
+        <p>The ultimate destination for anime lovers. Stream thousands of anime in HD.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Browse</h4>
+          <a href="#" onclick="showBrowse()">All Anime</a>
+          <a href="#" onclick="showGenres()">Genres</a>
+          <a href="#" onclick="showWatchlist()">My List</a>
+        </div>
+        <div>
+          <h4>Genres</h4>
+          <a href="#" onclick="filterByGenre('Action')">Action</a>
+          <a href="#" onclick="filterByGenre('Romance')">Romance</a>
+          <a href="#" onclick="filterByGenre('Fantasy')">Fantasy</a>
+        </div>
+        <div>
+          <h4>Support</h4>
+          <a href="#">Help Center</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 AniVerse. Made with ❤️ for anime fans. Demo project — no real streaming.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  
+  <div class="modal" id="trailerModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeTrailer()">&times;</button>
+      <h3 id="trailerTitle">Trailer</h3>
+      <div class="trailer-frame">
+        <iframe id="trailerFrame" src="" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
